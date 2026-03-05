@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VR Bank — Your Profile</title>
+    <meta name="description"
+        content="Complete your VR Bank profile to unlock personalised savings and investment recommendations." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet" />
+    <style>
+        :root {
+            --navy: #003f7f;
+            --navy-mid: #1a5fa8;
+            --navy-light: #e8f0fb;
+            --orange: #ff6602;
+            --bg: #f5f7fa;
+            --white: #ffffff;
+            --text: #1a1a2e;
+            --muted: #56687a;
+            --border: #dce3ed;
+            --shadow: 0 2px 12px rgba(0, 63, 127, 0.08);
+            --r: 8px;
+            --font: 'Source Sans 3', sans-serif;
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font);
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            overflow-x: hidden;
+        }
+
+        /* ── LEFT PANEL ── */
+        .left {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 48px 48px;
+            background: var(--navy);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .left::before {
+            content: '';
+            position: absolute;
+            top: -120px;
+            right: -120px;
+            width: 400px;
+            height: 400px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.04);
+            pointer-events: none;
+        }
+
+        /* logo */
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            position: relative;
+            z-index: 1;
+            text-decoration: none;
+        }
+
+        .logo-mark {
+            width: 38px;
+            height: 38px;
+            border-radius: 7px;
+            background: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo-mark svg {
+            width: 26px;
+            height: 26px;
+        }
+
+        .logo-text {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .logo-text span {
+            color: #ff6602;
+        }
+
+        /* Steps */
+        .steps-track {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+            position: relative;
+            z-index: 1;
+        }
+
+        .step-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+        }
+
+        .step-side {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .step-dot {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            font-size: 0.8rem;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .step-dot.done {
+            background: #ff6602;
+            color: #fff;
+        }
+
+        .step-dot.active {
+            background: #fff;
+            color: var(--navy);
+        }
+
+        .step-dot.todo {
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        .step-line {
+            width: 2px;
+            flex: 1;
+            min-height: 36px;
+            background: rgba(255, 255, 255, 0.15);
+            margin: 4px 0;
+        }
+
+        .step-line.done {
+            background: rgba(232, 65, 17, 0.6);
+        }
+
+        .step-body {
+            padding: 6px 0 36px;
+        }
+
+        .step-body:last-child {
+            padding-bottom: 0;
+        }
+
+        .step-title {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 3px;
+        }
+
+        .step-title.muted-title {
+            color: rgba(255, 255, 255, 0.45);
+        }
+
+        .step-desc {
+            font-size: 0.78rem;
+            color: rgba(255, 255, 255, 0.55);
+            line-height: 1.5;
+        }
+
+        /* welcome card */
+        .welcome-card {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: var(--r);
+            padding: 18px 22px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .welcome-card .hey {
+            font-size: 0.72rem;
+            color: #ff6602;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            margin-bottom: 6px;
+        }
+
+        .welcome-card .name {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 3px;
+        }
+
+        .welcome-card .email-txt {
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        /* ── RIGHT PANEL ── */
+        .right {
+            width: 480px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 36px;
+            background: var(--white);
+            border-left: 1px solid var(--border);
+        }
+
+        .form-card {
+            width: 100%;
+            max-width: 380px;
+        }
+
+        .step-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--navy-light);
+            border: 1px solid rgba(26, 95, 168, 0.2);
+            color: var(--navy-mid);
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            padding: 4px 12px;
+            border-radius: 50px;
+            margin-bottom: 16px;
+        }
+
+        .form-card h2 {
+            font-size: 1.45rem;
+            font-weight: 700;
+            color: var(--navy);
+            margin-bottom: 4px;
+        }
+
+        .form-card .subtitle {
+            font-size: 0.88rem;
+            color: var(--muted);
+            margin-bottom: 28px;
+            line-height: 1.5;
+        }
+
+        .tip {
+            background: #f0f9ff;
+            border-left: 3px solid var(--navy-mid);
+            border-radius: 0 var(--r) var(--r) 0;
+            padding: 10px 14px;
+            font-size: 0.8rem;
+            color: var(--muted);
+            margin-top: -10px;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        .tip strong {
+            color: var(--navy);
+        }
+
+        .field {
+            margin-bottom: 20px;
+        }
+
+        .field label {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--muted);
+            margin-bottom: 6px;
+            letter-spacing: 0.02em;
+        }
+
+        .input-wrap {
+            position: relative;
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 13px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 0.9rem;
+            pointer-events: none;
+        }
+
+        .field input {
+            width: 100%;
+            padding: 11px 13px 11px 40px;
+            background: var(--white);
+            border: 1.5px solid var(--border);
+            border-radius: var(--r);
+            color: var(--text);
+            font-family: var(--font);
+            font-size: 0.95rem;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .field input::placeholder {
+            color: #aab4c0;
+        }
+
+        .field input:focus {
+            border-color: var(--navy-mid);
+            box-shadow: 0 0 0 3px rgba(26, 95, 168, 0.12);
+        }
+
+        .field input[type="date"]::-webkit-calendar-picker-indicator {
+            cursor: pointer;
+            opacity: 0.5;
+        }
+
+        .field-err {
+            display: block;
+            font-size: 0.75rem;
+            color: #cc1f1f;
+            margin-top: 4px;
+            min-height: 12px;
+        }
+
+        .field.err input {
+            border-color: #cc1f1f;
+            box-shadow: 0 0 0 3px rgba(204, 31, 31, 0.1);
+        }
+
+        /* chips */
+        .income-helper {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 8px;
+        }
+
+        .chip {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--muted);
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 50px;
+            padding: 4px 12px;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+
+        .chip:hover {
+            border-color: var(--navy-mid);
+            color: var(--navy);
+            background: var(--navy-light);
+        }
+
+        input[type="number"]::-webkit-inner-spin-button,
+        input[type="number"]::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+        }
+
+        input[type="number"] {
+            -moz-appearance: textfield;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 12px;
+            background: var(--navy);
+            color: #fff;
+            font-family: var(--font);
+            font-size: 0.95rem;
+            font-weight: 700;
+            border: none;
+            border-radius: var(--r);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 4px;
+            transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+            box-shadow: 0 3px 14px rgba(0, 63, 127, 0.25);
+        }
+
+        .btn:hover {
+            background: var(--navy-mid);
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px rgba(0, 63, 127, 0.3);
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        @media(max-width:860px) {
+            body {
+                flex-direction: column;
+            }
+
+            .left {
+                padding: 36px 24px 44px;
+            }
+
+            .right {
+                width: 100%;
+                border-left: none;
+                border-top: 1px solid var(--border);
+                padding: 36px 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- LEFT: Progress sidebar -->
+    <div class="left">
+        <a class="logo" href="index.html">
+            <div class="logo-mark">
+        <svg width="44" height="44" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="48" height="48" fill="#1a5fa8"/>
+  <path d="M8 11 L20 33 L24 23 L28 33 L40 11" stroke="white" stroke-width="5.5" stroke-linecap="butt" stroke-linejoin="miter" fill="none"/>
+  <rect y="39" width="48" height="9" fill="#ff6602"/>
+</svg>
+      </div>
+      <div class="logo-text">VR-Bank Würzburg</div>
+        </a>
+
+        <div class="steps-track">
+            <!-- Step 1: done -->
+            <div class="step-item">
+                <div class="step-side">
+                    <div class="step-dot done">✓</div>
+                    <div class="step-line done"></div>
+                </div>
+                <div class="step-body">
+                    <div class="step-title muted-title">Account Login</div>
+                    <div class="step-desc">Your account has been verified.</div>
+                </div>
+            </div>
+            <!-- Step 2: active -->
+            <div class="step-item">
+                <div class="step-side">
+                    <div class="step-dot active">2</div>
+                    <div class="step-line"></div>
+                </div>
+                <div class="step-body">
+                    <div class="step-title">Personal Details</div>
+                    <div class="step-desc">Tell us your age and income so we can personalise your investment plan.</div>
+                </div>
+            </div>
+            <!-- Step 3: todo -->
+            <div class="step-item">
+                <div class="step-side">
+                    <div class="step-dot todo">3</div>
+                </div>
+                <div class="step-body">
+                    <div class="step-title muted-title">Your Investment Plan</div>
+                    <div class="step-desc">We'll generate a custom savings &amp; investment strategy just for you.</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="welcome-card">
+            <div class="hey">👋 Logged in as</div>
+            <div class="name" id="sidebarName">—</div>
+            <div class="email-txt" id="sidebarEmail">—</div>
+        </div>
+    </div>
+
+    <!-- RIGHT: Profile form -->
+    <div class="right">
+        <div class="form-card" id="formWrap">
+            <div class="step-badge">📋 Step 2 of 3</div>
+            <h2>A little about you</h2>
+            <p class="subtitle">We use these details to build an investment plan that's right for your life stage and
+                income.</p>
+
+            <form id="profileForm" novalidate>
+                <div class="field" id="f-dob">
+                    <label for="dob">Date of Birth</label>
+                    <div class="input-wrap">
+                        <span class="input-icon">🎂</span>
+                        <input type="date" id="dob" required />
+                    </div>
+                    <span class="field-err" id="e-dob"></span>
+                </div>
+
+                <div class="tip">
+                    <strong>Why do we ask?</strong> Your age helps us suggest the right investment risk level and time
+                    horizon for you.
+                </div>
+
+                <div class="field" id="f-income">
+                    <label for="income">Monthly Income (€)</label>
+                    <div class="input-wrap">
+                        <span class="input-icon">💶</span>
+                        <input type="number" id="income" placeholder="e.g. 2 500" min="0" step="100" required />
+                    </div>
+                    <span class="field-err" id="e-income"></span>
+                    <div class="income-helper">
+                        <span class="chip" onclick="pickIncome(500)">€500</span>
+                        <span class="chip" onclick="pickIncome(1000)">€1 000</span>
+                        <span class="chip" onclick="pickIncome(2000)">€2 000</span>
+                        <span class="chip" onclick="pickIncome(3500)">€3 500</span>
+                        <span class="chip" onclick="pickIncome(5000)">€5 000+</span>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn" id="submitBtn">
+                    <span id="btnLabel">Continue →</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const storedName = sessionStorage.getItem('vrb_name') || '';
+        const storedEmail = sessionStorage.getItem('vrb_email') || '';
+        document.getElementById('sidebarName').textContent = storedName || 'Guest';
+        document.getElementById('sidebarEmail').textContent = storedEmail || '';
+
+        function pickIncome(val) {
+            document.getElementById('income').value = val;
+            clearErr('f-income', 'e-income');
+        }
+        function setErr(fId, eId, msg) {
+            const f = document.getElementById(fId), e = document.getElementById(eId);
+            if (msg) { f.classList.add('err'); e.textContent = msg; return false; }
+            f.classList.remove('err'); e.textContent = ''; return true;
+        }
+        function clearErr(fId, eId) { setErr(fId, eId, ''); }
+        function getAge(dob) {
+            const d = new Date(dob), now = new Date();
+            let age = now.getFullYear() - d.getFullYear();
+            if (now.getMonth() < d.getMonth() || (now.getMonth() === d.getMonth() && now.getDate() < d.getDate())) age--;
+            return age;
+        }
+        function investmentProfile(age, income) {
+            if (age < 25 && income < 1500) return 'Starter Saver 🌱';
+            if (age < 25) return 'Growth Seeker 📈';
+            if (age < 35 && income >= 3000) return 'Wealth Builder 💼';
+            if (age < 35) return 'Balanced Investor ⚖️';
+            return 'Stable Grower 🏦';
+        }
+
+        document.getElementById('profileForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const dob = document.getElementById('dob').value;
+            const income = document.getElementById('income').value;
+            let ok = true;
+            if (!dob) { ok = setErr('f-dob', 'e-dob', 'Please enter your date of birth.') && ok; }
+            else {
+                const age = getAge(dob);
+                if (age < 16) ok = setErr('f-dob', 'e-dob', 'You must be at least 16 years old.') && ok;
+                else if (age > 120) ok = setErr('f-dob', 'e-dob', 'Please enter a valid date.') && ok;
+                else clearErr('f-dob', 'e-dob');
+            }
+            if (income === '' || income === null) { ok = setErr('f-income', 'e-income', 'Please enter your monthly income.') && ok; }
+            else if (parseFloat(income) < 0) { ok = setErr('f-income', 'e-income', 'Income cannot be negative.') && ok; }
+            else clearErr('f-income', 'e-income');
+            if (!ok) return;
+            const btn = document.getElementById('submitBtn');
+            btn.disabled = true;
+            document.getElementById('btnLabel').textContent = 'Processing…';
+            await new Promise(r => setTimeout(r, 1000));
+            const age = getAge(dob);
+            sessionStorage.setItem('vrb_dob', dob);
+            sessionStorage.setItem('vrb_age', age);
+            sessionStorage.setItem('vrb_income', income);
+            sessionStorage.setItem('vrb_profile', investmentProfile(age, parseFloat(income)));
+            window.location.href = 'plan.html';
+        });
+    </script>
+</body>
+
+</html>

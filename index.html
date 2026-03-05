@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VR Bank — Invest in Your Future</title>
+    <meta name="description"
+        content="VR Bank investment platform for young savers. Log in to start building your financial future today." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@300;400;500;600;700&family=Source+Serif+4:ital,wght@0,600;1,600&display=swap"
+        rel="stylesheet" />
+    <style>
+        :root {
+            --navy: #003f7f;
+            --navy-mid: #1a5fa8;
+            --navy-light: #e8f0fb;
+            --orange: #ff6602;
+            --orange-lt: #fff3ef;
+            --bg: #f5f7fa;
+            --white: #ffffff;
+            --text: #1a1a2e;
+            --muted: #56687a;
+            --border: #dce3ed;
+            --shadow: 0 2px 12px rgba(0, 63, 127, 0.08);
+            --r: 8px;
+            --font: 'Source Sans 3', sans-serif;
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font);
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            overflow-x: hidden;
+        }
+
+        /* ── LEFT PANEL ── */
+        .left {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 52px 56px;
+            background: var(--navy);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .left::before {
+            content: '';
+            position: absolute;
+            top: -160px;
+            right: -160px;
+            width: 480px;
+            height: 480px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.04);
+            pointer-events: none;
+        }
+
+        .left::after {
+            content: '';
+            position: absolute;
+            bottom: -80px;
+            left: -80px;
+            width: 320px;
+            height: 320px;
+            border-radius: 50%;
+            background: rgba(232, 65, 17, 0.12);
+            pointer-events: none;
+        }
+
+        /* logo */
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .logo-mark {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            background: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .logo-mark svg {
+            width: 28px;
+            height: 28px;
+        }
+
+        .logo-text {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #fff;
+            letter-spacing: -0.01em;
+        }
+
+        .logo-text span {
+            color: #ff6602;
+        }
+
+        /* hero */
+        .hero-block {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #fff;
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            padding: 5px 14px;
+            border-radius: 50px;
+            margin-bottom: 28px;
+        }
+
+        .hero-title {
+            font-size: clamp(1.9rem, 3vw, 2.75rem);
+            font-weight: 700;
+            line-height: 1.2;
+            color: #fff;
+            margin-bottom: 24px;
+        }
+
+        .hero-title .accent {
+            color: #ff6602;
+        }
+
+        .quote-block {
+            border-left: 3px solid rgba(255, 255, 255, 0.35);
+            padding: 14px 20px;
+            background: rgba(255, 255, 255, 0.06);
+            border-radius: 0 var(--r) var(--r) 0;
+            margin-bottom: 48px;
+        }
+
+        .quote-block p {
+            font-size: 1rem;
+            font-style: italic;
+            color: rgba(255, 255, 255, 0.9);
+            line-height: 1.6;
+        }
+
+        .quote-block cite {
+            display: block;
+            margin-top: 6px;
+            font-size: 0.78rem;
+            color: rgba(255, 255, 255, 0.5);
+            font-style: normal;
+        }
+
+        /* stats */
+        .stats {
+            display: flex;
+            gap: 32px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .stat-num {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #fff;
+            line-height: 1;
+        }
+
+        .stat-lbl {
+            font-size: 0.72rem;
+            color: rgba(255, 255, 255, 0.55);
+            margin-top: 2px;
+        }
+
+        .stat-div {
+            width: 1px;
+            background: rgba(255, 255, 255, 0.15);
+            align-self: stretch;
+        }
+
+        /* ── RIGHT PANEL ── */
+        .right {
+            width: 480px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 36px;
+            background: var(--white);
+            border-left: 1px solid var(--border);
+        }
+
+        .form-card {
+            width: 100%;
+            max-width: 380px;
+        }
+
+        .form-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 28px;
+        }
+
+        .form-logo .mark {
+            width: 36px;
+            height: 36px;
+            border-radius: 6px;
+            background: var(--navy);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .form-logo .mark svg {
+            width: 24px;
+            height: 24px;
+        }
+
+        .form-logo .name {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--navy);
+        }
+
+        .form-logo .name span {
+            color: var(--orange);
+        }
+
+        .form-card h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--navy);
+            margin-bottom: 4px;
+        }
+
+        .form-card .subtitle {
+            font-size: 0.9rem;
+            color: var(--muted);
+            margin-bottom: 28px;
+            line-height: 1.5;
+        }
+
+        .demo-note {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: #fff8e1;
+            border: 1px solid #ffe082;
+            border-radius: var(--r);
+            padding: 10px 14px;
+            font-size: 0.8rem;
+            color: #7a5900;
+            margin-bottom: 22px;
+        }
+
+        .field {
+            margin-bottom: 18px;
+        }
+
+        .field label {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--muted);
+            margin-bottom: 6px;
+            letter-spacing: 0.02em;
+        }
+
+        .input-wrap {
+            position: relative;
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 13px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 0.9rem;
+            pointer-events: none;
+            color: var(--muted);
+        }
+
+        .field input {
+            width: 100%;
+            padding: 11px 13px 11px 40px;
+            background: var(--white);
+            border: 1.5px solid var(--border);
+            border-radius: var(--r);
+            color: var(--text);
+            font-family: var(--font);
+            font-size: 0.95rem;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .field input::placeholder {
+            color: #aab4c0;
+        }
+
+        .field input:focus {
+            border-color: var(--navy-mid);
+            box-shadow: 0 0 0 3px rgba(26, 95, 168, 0.12);
+        }
+
+        .field-err {
+            display: block;
+            font-size: 0.75rem;
+            color: #cc1f1f;
+            margin-top: 4px;
+            min-height: 12px;
+        }
+
+        .field.err input {
+            border-color: #cc1f1f;
+            box-shadow: 0 0 0 3px rgba(204, 31, 31, 0.1);
+        }
+
+        .btn {
+            width: 100%;
+            padding: 12px;
+            background: var(--navy);
+            color: #fff;
+            font-family: var(--font);
+            font-size: 0.95rem;
+            font-weight: 700;
+            border: none;
+            border-radius: var(--r);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+            box-shadow: 0 3px 14px rgba(0, 63, 127, 0.25);
+        }
+
+        .btn:hover {
+            background: var(--navy-mid);
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px rgba(0, 63, 127, 0.3);
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        .spinner {
+            width: 16px;
+            height: 16px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-top-color: #fff;
+            border-radius: 50%;
+            animation: spin 0.6s linear infinite;
+            display: none;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        @media(max-width:860px) {
+            body {
+                flex-direction: column;
+            }
+
+            .left {
+                padding: 40px 28px 48px;
+            }
+
+            .right {
+                width: 100%;
+                border-left: none;
+                border-top: 1px solid var(--border);
+                padding: 36px 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- LEFT: Brand panel -->
+    <div class="left">
+        <div class="logo">
+            <div class="logo-mark">
+        <svg width="44" height="44" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="48" height="48" fill="#1a5fa8"/>
+  <path d="M8 11 L20 33 L24 23 L28 33 L40 11" stroke="white" stroke-width="5.5" stroke-linecap="butt" stroke-linejoin="miter" fill="none"/>
+  <rect y="39" width="48" height="9" fill="#ff6602"/>
+</svg>
+      </div>
+      <div class="logo-text">VR-Bank Würzburg</div>
+        </div>
+
+        <div class="hero-block">
+            <div class="hero-tag">💹 Smart Investing Platform</div>
+            <h1 class="hero-title">
+                Save smarter.<br />
+                Invest <span class="accent">confidently.</span><br />
+                Grow faster.
+            </h1>
+            <div class="quote-block">
+                <p>"Don't just work for your money.<br />Make your money work for you."</p>
+                <cite>— The first rule of financial freedom</cite>
+            </div>
+        </div>
+
+        <div class="stats">
+            <div class="stat-item">
+                <div class="stat-num">50K+</div>
+                <div class="stat-lbl">Young investors</div>
+            </div>
+            <div class="stat-div"></div>
+            <div class="stat-item">
+                <div class="stat-num">€12M</div>
+                <div class="stat-lbl">Assets managed</div>
+            </div>
+            <div class="stat-div"></div>
+            <div class="stat-item">
+                <div class="stat-num">8.4%</div>
+                <div class="stat-lbl">Avg. annual return</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- RIGHT: Login form -->
+    <div class="right">
+        <div class="form-card">
+            <div class="form-logo">
+                <div class="mark">
+          <svg width="36" height="36" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="48" height="48" fill="#1a5fa8"/>
+  <path d="M8 11 L20 33 L24 23 L28 33 L40 11" stroke="white" stroke-width="5.5" stroke-linecap="butt" stroke-linejoin="miter" fill="none"/>
+  <rect y="39" width="48" height="9" fill="#ff6602"/>
+</svg>
+        </div>
+        <div class="name">VR-Bank Würzburg</div>
+            </div>
+
+            <h2>Welcome back</h2>
+            <p class="subtitle">Log in to your VR Bank account to access your personalised savings &amp; investment
+                plan.</p>
+
+            <div class="demo-note">
+                ⚡ <span><strong>Demo mode:</strong> Any credentials will log you in instantly.</span>
+            </div>
+
+            <form id="loginForm" novalidate>
+                <div class="field" id="f-name">
+                    <label for="name">Full Name</label>
+                    <div class="input-wrap">
+                        <span class="input-icon">👤</span>
+                        <input type="text" id="name" placeholder="Alex Johnson" autocomplete="name" required />
+                    </div>
+                    <span class="field-err" id="e-name"></span>
+                </div>
+
+                <div class="field" id="f-email">
+                    <label for="email">Email Address</label>
+                    <div class="input-wrap">
+                        <span class="input-icon">✉️</span>
+                        <input type="email" id="email" placeholder="alex@example.com" autocomplete="email" required />
+                    </div>
+                    <span class="field-err" id="e-email"></span>
+                </div>
+
+                <div class="field" id="f-pass">
+                    <label for="password">Password</label>
+                    <div class="input-wrap">
+                        <span class="input-icon">🔒</span>
+                        <input type="password" id="password" placeholder="••••••••" autocomplete="current-password"
+                            required />
+                    </div>
+                    <span class="field-err" id="e-pass"></span>
+                </div>
+
+                <button type="submit" class="btn" id="loginBtn">
+                    <div class="spinner" id="spinner"></div>
+                    <span id="btnLabel">Log in to VR Bank</span>
+                    <span id="btnArrow">→</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const form = document.getElementById('loginForm');
+        const spinner = document.getElementById('spinner');
+        const btnLabel = document.getElementById('btnLabel');
+        const btnArrow = document.getElementById('btnArrow');
+
+        function setErr(fId, eId, msg) {
+            const f = document.getElementById(fId), e = document.getElementById(eId);
+            if (msg) { f.classList.add('err'); e.textContent = msg; return false; }
+            f.classList.remove('err'); e.textContent = ''; return true;
+        }
+
+        function validate() {
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const pass = document.getElementById('password').value;
+            let ok = true;
+            if (!name) ok = setErr('f-name', 'e-name', 'Please enter your name.') && ok;
+            else setErr('f-name', 'e-name', '');
+            if (!email) ok = setErr('f-email', 'e-email', 'Please enter your email.') && ok;
+            else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) ok = setErr('f-email', 'e-email', 'Enter a valid email.') && ok;
+            else setErr('f-email', 'e-email', '');
+            if (!pass) ok = setErr('f-pass', 'e-pass', 'Please enter a password.') && ok;
+            else if (pass.length < 4) ok = setErr('f-pass', 'e-pass', 'At least 4 characters.') && ok;
+            else setErr('f-pass', 'e-pass', '');
+            return ok;
+        }
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            if (!validate()) return;
+            sessionStorage.setItem('vrb_name', document.getElementById('name').value.trim());
+            sessionStorage.setItem('vrb_email', document.getElementById('email').value.trim());
+            spinner.style.display = 'block';
+            btnLabel.textContent = 'Logging in…';
+            btnArrow.style.display = 'none';
+            form.querySelectorAll('input,button').forEach(el => el.disabled = true);
+            await new Promise(r => setTimeout(r, 1200));
+            window.location.href = 'profile.html';
+        });
+    </script>
+</body>
+
+</html>

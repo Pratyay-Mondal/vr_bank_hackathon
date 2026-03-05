@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VR Bank — Your Plan</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet" />
+    <style>
+        :root {
+            --navy: #003f7f;
+            --navy-mid: #1a5fa8;
+            --navy-light: #e8f0fb;
+            --orange: #ff6602;
+            --orange-lt: #fff3ef;
+            --green: #1a9e6e;
+            --green-lt: #e6f7f1;
+            --bg: #f5f7fa;
+            --white: #ffffff;
+            --text: #1a1a2e;
+            --muted: #56687a;
+            --border: #dce3ed;
+            --shadow: 0 2px 12px rgba(0, 63, 127, 0.08);
+            --r: 8px;
+            --font: 'Source Sans 3', sans-serif;
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font);
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        /* ── TOP NAV ── */
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 40px;
+            height: 60px;
+            background: var(--navy);
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .logo-mark {
+            width: 30px;
+            height: 30px;
+            border-radius: 6px;
+            background: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo-mark svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        .logo-text {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .logo-text span {
+            color: #ff6602;
+        }
+
+        .topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .step-indicator {
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.65);
+        }
+
+        .user-pill {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 50px;
+            padding: 5px 14px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: #fff;
+        }
+
+        /* ── HERO BAND ── */
+        .hero-band {
+            background: var(--navy);
+            padding: 36px 40px 40px;
+            text-align: center;
+            border-bottom: 3px solid var(--orange);
+        }
+
+        .step-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #fff;
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            padding: 4px 14px;
+            border-radius: 50px;
+            margin-bottom: 14px;
+        }
+
+        .hero-band h1 {
+            font-size: clamp(1.5rem, 2.5vw, 2.1rem);
+            font-weight: 700;
+            color: #fff;
+            line-height: 1.2;
+            margin-bottom: 8px;
+        }
+
+        .hero-band h1 .accent {
+            color: #ff6602;
+        }
+
+        .hero-band p {
+            font-size: 0.92rem;
+            color: rgba(255, 255, 255, 0.65);
+            max-width: 520px;
+            margin: 0 auto;
+        }
+
+        .profile-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(232, 65, 17, 0.15);
+            border: 1px solid rgba(232, 65, 17, 0.3);
+            border-radius: 50px;
+            padding: 6px 18px;
+            margin-top: 16px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #ffa07a;
+        }
+
+        /* ── MAIN ── */
+        .main {
+            max-width: 1160px;
+            margin: 0 auto;
+            padding: 0 24px 80px;
+        }
+
+        /* Summary strip */
+        .summary-strip {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin: 28px 0;
+        }
+
+        .ss-card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: var(--r);
+            padding: 18px;
+            text-align: center;
+            box-shadow: var(--shadow);
+        }
+
+        .ss-val {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--navy);
+            line-height: 1;
+        }
+
+        .ss-lbl {
+            font-size: 0.73rem;
+            color: var(--muted);
+            margin-top: 4px;
+        }
+
+        /* Strategy label */
+        .strategy-label {
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin: 28px 0 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .strategy-label::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--border);
+        }
+
+        /* Two columns */
+        .split {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+
+        .plan-column {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: var(--r);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .plan-column:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 28px rgba(0, 63, 127, 0.13);
+        }
+
+        .col-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 18px 22px;
+            border-bottom: 2px solid var(--border);
+        }
+
+        .col-savings .col-header {
+            border-bottom-color: var(--navy);
+        }
+
+        .col-invest .col-header {
+            border-bottom-color: var(--orange);
+        }
+
+        .col-icon {
+            font-size: 1.4rem;
+        }
+
+        .col-title {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--navy);
+        }
+
+        .col-invest .col-title {
+            color: var(--orange);
+        }
+
+        .col-subtitle {
+            font-size: 0.75rem;
+            color: var(--muted);
+            margin-top: 2px;
+        }
+
+        .col-body {
+            padding: 0 22px 22px;
+        }
+
+        /* Plan items */
+        .plan-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 13px 0;
+            border-bottom: 1px solid #f0f2f5;
+        }
+
+        .plan-item:last-child {
+            border-bottom: none;
+        }
+
+        .pi-icon {
+            width: 34px;
+            height: 34px;
+            border-radius: 8px;
+            display: grid;
+            place-items: center;
+            font-size: 0.95rem;
+            flex-shrink: 0;
+        }
+
+        .pi-savings .pi-icon {
+            background: var(--navy-light);
+        }
+
+        .pi-invest .pi-icon {
+            background: var(--orange-lt);
+        }
+
+        .pi-title {
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 2px;
+        }
+
+        .pi-desc {
+            font-size: 0.78rem;
+            color: var(--muted);
+            line-height: 1.5;
+        }
+
+        .pi-value {
+            margin-left: auto;
+            flex-shrink: 0;
+            font-weight: 700;
+            font-size: 0.88rem;
+            color: var(--navy);
+        }
+
+        .pi-invest .pi-value {
+            color: var(--orange);
+        }
+
+        /* Allocation bar */
+        .alloc-section {
+            margin-top: 18px;
+        }
+
+        .alloc-title {
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            margin-bottom: 8px;
+        }
+
+        .alloc-bar {
+            height: 8px;
+            border-radius: 50px;
+            overflow: hidden;
+            background: #f0f2f5;
+            margin-bottom: 10px;
+        }
+
+        .alloc-fill {
+            height: 100%;
+            border-radius: 50px;
+            background: var(--navy);
+            transition: width 1.2s cubic-bezier(.22, 1, .36, 1);
+        }
+
+        .alloc-invest .alloc-fill {
+            background: var(--orange);
+        }
+
+        .alloc-legend {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.75rem;
+        }
+
+        .alloc-legend .key {
+            color: var(--muted);
+        }
+
+        .alloc-legend .val {
+            font-weight: 700;
+            color: var(--navy);
+        }
+
+        .alloc-invest .alloc-legend .val {
+            color: var(--orange);
+        }
+
+        /* Risk meter */
+        .risk-meter {
+            margin-top: 18px;
+        }
+
+        .risk-label {
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            margin-bottom: 8px;
+        }
+
+        .risk-track {
+            height: 8px;
+            border-radius: 50px;
+            background: linear-gradient(90deg, #1a9e6e 0%, #f59e0b 50%, #ff6602 100%);
+            position: relative;
+            margin-bottom: 8px;
+        }
+
+        .risk-pin {
+            position: absolute;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            border: 2px solid #fff;
+            background: var(--navy);
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+            transition: left 1.2s cubic-bezier(.22, 1, .36, 1);
+        }
+
+        .risk-labels {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.7rem;
+            color: var(--muted);
+        }
+
+        /* Donut */
+        .donut-wrap {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-top: 18px;
+        }
+
+        .donut {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            flex-shrink: 0;
+            background: conic-gradient(var(--navy) 0deg var(--etf-deg, 180deg), #1a5fa8 var(--etf-deg, 180deg) calc(var(--etf-deg, 180deg) + var(--bond-deg, 72deg)), var(--orange) calc(var(--etf-deg, 180deg) + var(--bond-deg, 72deg)) 360deg);
+        }
+
+        .donut-legend {
+            flex: 1;
+        }
+
+        .dl-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.75rem;
+            margin-bottom: 7px;
+        }
+
+        .dl-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 3px;
+            flex-shrink: 0;
+        }
+
+        .dl-name {
+            color: var(--muted);
+            flex: 1;
+        }
+
+        .dl-pct {
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        /* Timeline */
+        .tl-title {
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            margin-bottom: 10px;
+        }
+
+        .tl-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 7px;
+        }
+
+        .tl-yr {
+            font-size: 0.7rem;
+            color: var(--muted);
+            width: 34px;
+            flex-shrink: 0;
+        }
+
+        .tl-bar-wrap {
+            flex: 1;
+            height: 8px;
+            background: #f0f2f5;
+            border-radius: 50px;
+            overflow: hidden;
+        }
+
+        .tl-bar {
+            height: 100%;
+            border-radius: 50px;
+            background: var(--orange);
+            transition: width 1.4s cubic-bezier(.22, 1, .36, 1);
+        }
+
+        .tl-val {
+            font-size: 0.73rem;
+            font-weight: 700;
+            color: var(--navy);
+            width: 56px;
+            text-align: right;
+            flex-shrink: 0;
+        }
+
+        /* CTA buttons */
+        .cta-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            padding: 12px 20px;
+            margin-top: 22px;
+            border: none;
+            border-radius: var(--r);
+            font-family: var(--font);
+            font-size: 0.92rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+        }
+
+        .cta-save {
+            background: var(--navy);
+            color: #fff;
+            box-shadow: 0 3px 14px rgba(0, 63, 127, 0.22);
+        }
+
+        .cta-save:hover {
+            background: var(--navy-mid);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 63, 127, 0.3);
+        }
+
+        .cta-invest {
+            background: var(--orange);
+            color: #fff;
+            box-shadow: 0 3px 14px rgba(232, 65, 17, 0.22);
+        }
+
+        .cta-invest:hover {
+            background: #d03a0e;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(232, 65, 17, 0.3);
+        }
+
+        .cta-btn:active {
+            transform: scale(0.98);
+        }
+
+        /* Quote divider */
+        .quote-divider {
+            text-align: center;
+            padding: 32px 24px;
+            margin-top: 36px;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            background: var(--white);
+        }
+
+        .quote-divider blockquote {
+            font-size: clamp(0.95rem, 1.8vw, 1.1rem);
+            font-style: italic;
+            font-weight: 600;
+            color: var(--navy);
+            line-height: 1.6;
+            max-width: 640px;
+            margin: 0 auto;
+        }
+
+        .quote-divider cite {
+            display: block;
+            margin-top: 8px;
+            font-size: 0.78rem;
+            font-style: normal;
+            color: var(--orange);
+        }
+
+        /* Community bar */
+        .community-bar {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: var(--r);
+            padding: 24px 28px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-top: 28px;
+            flex-wrap: wrap;
+            box-shadow: var(--shadow);
+        }
+
+        .comm-icon {
+            font-size: 2.2rem;
+            flex-shrink: 0;
+        }
+
+        .comm-text h3 {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--navy);
+            margin-bottom: 4px;
+        }
+
+        .comm-text p {
+            font-size: 0.82rem;
+            color: var(--muted);
+            line-height: 1.5;
+        }
+
+        .comm-stats {
+            margin-left: auto;
+            display: flex;
+            gap: 24px;
+            flex-shrink: 0;
+        }
+
+        .cs-item {
+            text-align: center;
+        }
+
+        .cs-num {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--navy);
+        }
+
+        .cs-lbl {
+            font-size: 0.7rem;
+            color: var(--muted);
+        }
+
+        @media(max-width:860px) {
+            .split {
+                grid-template-columns: 1fr;
+            }
+
+            .summary-strip {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .topbar {
+                padding: 0 18px;
+            }
+
+            .hero-band {
+                padding: 28px 20px 32px;
+            }
+
+            .comm-stats {
+                margin-left: 0;
+            }
+        }
+
+        @media(max-width:480px) {
+            .summary-strip {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .main {
+                padding: 0 14px 60px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Top nav -->
+    <nav class="topbar">
+        <a class="logo" href="index.html">
+            <div class="logo-mark">
+                <svg width="36" height="36" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="48" height="48" fill="#1a5fa8" />
+                    <path d="M8 11 L20 33 L24 23 L28 33 L40 11" stroke="white" stroke-width="5.5" stroke-linecap="butt"
+                        stroke-linejoin="miter" fill="none" />
+                    <rect y="39" width="48" height="9" fill="#ff6602" />
+                </svg>
+            </div>
+            <div class="logo-text">VR-Bank Würzburg</div>
+        </a>
+        <div class="topbar-right">
+            <span class="step-indicator">✓ Step 3 of 3 — Your Plan</span>
+            <div class="user-pill">👤 <span id="navName">You</span></div>
+        </div>
+    </nav>
+
+    <!-- Hero band -->
+    <div class="hero-band">
+        <div class="step-badge">🚀 Step 3 of 3</div>
+        <h1>Your personalised<br /><span class="accent">savings &amp; investment plan</span></h1>
+        <p>Based on your profile we've built a strategy that fits your life stage, income, and goals.</p>
+        <div class="profile-chip" id="profileChip">🌱 Starter Saver</div>
+    </div>
+
+    <div class="main">
+        <!-- Summary strip -->
+        <div class="summary-strip">
+            <div class="ss-card">
+                <div class="ss-val" id="s-save">€—</div>
+                <div class="ss-lbl">Monthly savings goal</div>
+            </div>
+            <div class="ss-card">
+                <div class="ss-val" id="s-invest">€—</div>
+                <div class="ss-lbl">Monthly investment</div>
+            </div>
+            <div class="ss-card">
+                <div class="ss-val" id="s-goal5">€—</div>
+                <div class="ss-lbl">Projected in 5 years</div>
+            </div>
+            <div class="ss-card">
+                <div class="ss-val" id="s-risk">—</div>
+                <div class="ss-lbl">Risk level</div>
+            </div>
+        </div>
+
+        <div class="strategy-label">📋 Your Custom Strategy</div>
+        <div class="split">
+
+            <!-- LEFT: SAVINGS -->
+            <div class="plan-column col-savings">
+                <div class="col-header">
+                    <div class="col-icon">💰</div>
+                    <div>
+                        <div class="col-title">Savings Strategy</div>
+                        <div class="col-subtitle">Build your safety net &amp; short-term goals</div>
+                    </div>
+                </div>
+                <div class="col-body">
+                    <div class="plan-item pi-savings">
+                        <div class="pi-icon">🏦</div>
+                        <div>
+                            <div class="pi-title">Emergency Fund</div>
+                            <div class="pi-desc">3–6 months of expenses in a high-yield savings account.</div>
+                        </div>
+                        <div class="pi-value" id="pi-emergency">€—</div>
+                    </div>
+                    <div class="plan-item pi-savings">
+                        <div class="pi-icon">🎯</div>
+                        <div>
+                            <div class="pi-title">Goal-based Pots</div>
+                            <div class="pi-desc">Separate pots for holidays, tech, car — auto-allocated monthly.</div>
+                        </div>
+                        <div class="pi-value" id="pi-goals">€—</div>
+                    </div>
+                    <div class="plan-item pi-savings">
+                        <div class="pi-icon">📈</div>
+                        <div>
+                            <div class="pi-title">High-yield Account</div>
+                            <div class="pi-desc">Earn up to 4.1% APY on idle cash — far above the 0.1% average.</div>
+                        </div>
+                        <div class="pi-value">4.1% APY</div>
+                    </div>
+                    <div class="plan-item pi-savings">
+                        <div class="pi-icon">🔄</div>
+                        <div>
+                            <div class="pi-title">Auto Round-ups</div>
+                            <div class="pi-desc">Every purchase rounds up — spare change savings on autopilot.</div>
+                        </div>
+                        <div class="pi-value">Auto</div>
+                    </div>
+                    <div class="alloc-section alloc-savings">
+                        <div class="alloc-title">Monthly allocation</div>
+                        <div class="alloc-bar">
+                            <div class="alloc-fill" id="savings-bar" style="width:0%"></div>
+                        </div>
+                        <div class="alloc-legend">
+                            <span class="key">Savings portion of income</span>
+                            <span class="val" id="savings-pct">—%</span>
+                        </div>
+                    </div>
+                    <button class="cta-btn cta-save" onclick="window.location.href='savings.html'">💰 Start Saving Now
+                        →</button>
+                </div>
+            </div>
+
+            <!-- RIGHT: INVESTMENT -->
+            <div class="plan-column col-invest">
+                <div class="col-header">
+                    <div class="col-icon">📊</div>
+                    <div>
+                        <div class="col-title">Investment Strategy</div>
+                        <div class="col-subtitle">Grow your wealth over the long term</div>
+                    </div>
+                </div>
+                <div class="col-body">
+                    <div class="plan-item pi-invest">
+                        <div class="pi-icon">🌍</div>
+                        <div>
+                            <div class="pi-title">Global ETF Portfolio</div>
+                            <div class="pi-desc">Diversified exposure to world markets via low-cost index funds.</div>
+                        </div>
+                        <div class="pi-value" id="pi-etf">—%</div>
+                    </div>
+                    <div class="plan-item pi-invest">
+                        <div class="pi-icon">🏛️</div>
+                        <div>
+                            <div class="pi-title">Government Bonds</div>
+                            <div class="pi-desc">Stability layer — low-risk bonds that balance your equity exposure.
+                            </div>
+                        </div>
+                        <div class="pi-value" id="pi-bonds">—%</div>
+                    </div>
+                    <div class="plan-item pi-invest">
+                        <div class="pi-icon">♻️</div>
+                        <div>
+                            <div class="pi-title">Sustainable / ESG</div>
+                            <div class="pi-desc">Invest in companies aligned with your values — planet &amp; profit.
+                            </div>
+                        </div>
+                        <div class="pi-value" id="pi-esg">—%</div>
+                    </div>
+                    <div class="plan-item pi-invest">
+                        <div class="pi-icon">🤖</div>
+                        <div>
+                            <div class="pi-title">AI Rebalancing</div>
+                            <div class="pi-desc">Our algorithm rebalances your portfolio monthly to keep you on track.
+                            </div>
+                        </div>
+                        <div class="pi-value">Monthly</div>
+                    </div>
+
+                    <div style="margin-top:18px;">
+                        <div class="tl-title">Portfolio composition</div>
+                        <div class="donut-wrap">
+                            <div style="position:relative;width:90px;height:90px;flex-shrink:0;">
+                                <div class="donut" id="donutChart"></div>
+                                <div
+                                    style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;">
+                                    <div
+                                        style="width:52px;height:52px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:0.55rem;color:var(--muted);font-weight:700;text-align:center;line-height:1.3;">
+                                        YOUR<br>MIX</div>
+                                </div>
+                            </div>
+                            <div class="donut-legend">
+                                <div class="dl-item">
+                                    <div class="dl-dot" style="background:var(--navy)"></div><span
+                                        class="dl-name">Global ETF</span><span class="dl-pct" id="dl-etf">—</span>
+                                </div>
+                                <div class="dl-item">
+                                    <div class="dl-dot" style="background:#1a5fa8"></div><span
+                                        class="dl-name">Bonds</span><span class="dl-pct" id="dl-bonds">—</span>
+                                </div>
+                                <div class="dl-item">
+                                    <div class="dl-dot" style="background:var(--orange)"></div><span
+                                        class="dl-name">ESG/Impact</span><span class="dl-pct" id="dl-esg">—</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="risk-meter">
+                        <div class="risk-label">Risk level</div>
+                        <div class="risk-track">
+                            <div class="risk-pin" id="riskPin" style="left:50%"></div>
+                        </div>
+                        <div class="risk-labels"><span>Low</span><span>Medium</span><span>High</span></div>
+                    </div>
+
+                    <div style="margin-top:16px;">
+                        <div class="tl-title">Projected portfolio growth (monthly investment)</div>
+                        <div id="timelineRows"></div>
+                    </div>
+
+                    <button class="cta-btn cta-invest" onclick="window.location.href='invest.html'">📊 Start Investing
+                        Now
+                        →</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quote -->
+        <div class="quote-divider">
+            <blockquote>"One person saves. A community invests.<br />Grow stronger, together."</blockquote>
+            <cite>— VR Bank Community</cite>
+        </div>
+
+        <!-- Community bar -->
+        <div class="community-bar">
+            <div class="comm-icon">🤝</div>
+            <div class="comm-text">
+                <h3>You're not alone on this journey</h3>
+                <p>Join thousands of young people at VR Bank who are saving and investing together.</p>
+            </div>
+            <div class="comm-stats">
+                <div class="cs-item">
+                    <div class="cs-num">50K+</div>
+                    <div class="cs-lbl">Members</div>
+                </div>
+                <div class="cs-item">
+                    <div class="cs-num">€12M</div>
+                    <div class="cs-lbl">Saved together</div>
+                </div>
+                <div class="cs-item">
+                    <div class="cs-num">8.4%</div>
+                    <div class="cs-lbl">Avg. return</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const name = sessionStorage.getItem('vrb_name') || 'Friend';
+        const income = parseFloat(sessionStorage.getItem('vrb_income') || 2000);
+        const age = parseInt(sessionStorage.getItem('vrb_age') || 24);
+        const profile = sessionStorage.getItem('vrb_profile') || 'Starter Saver 🌱';
+
+        document.getElementById('navName').textContent = name.split(' ')[0];
+        document.getElementById('profileChip').textContent = profile;
+
+        const savePct = age < 25 ? 0.20 : age < 35 ? 0.25 : 0.30;
+        const investPct = income < 1500 ? 0.05 : income < 3000 ? 0.08 : 0.12;
+        const saveMo = Math.round(income * savePct / 10) * 10;
+        const investMo = Math.round(income * investPct / 10) * 10;
+        const emergency = saveMo * 4;
+        const riskLevel = age < 25 ? 'High 🔥' : age < 32 ? 'Medium-High ⚡' : 'Medium ⚖️';
+        const riskPct = age < 25 ? 75 : age < 32 ? 55 : 38;
+        const etfPct = age < 25 ? 60 : age < 32 ? 50 : 40;
+        const bondPct = age < 25 ? 20 : age < 32 ? 30 : 40;
+        const esgPct = 100 - etfPct - bondPct;
+
+        function project(mo, years) {
+            const r = 0.00487, n = years * 12;
+            return Math.round(mo * ((Math.pow(1 + r, n) - 1) / r));
+        }
+
+        document.getElementById('s-save').textContent = `€${saveMo.toLocaleString('de-DE')}`;
+        document.getElementById('s-invest').textContent = `€${investMo.toLocaleString('de-DE')}`;
+        document.getElementById('s-goal5').textContent = `€${project(investMo, 5).toLocaleString('de-DE')}`;
+        document.getElementById('s-risk').textContent = riskLevel;
+        document.getElementById('pi-emergency').textContent = `€${emergency.toLocaleString('de-DE')}`;
+        document.getElementById('pi-goals').textContent = `€${Math.round(saveMo * 0.4).toLocaleString('de-DE')}/mo`;
+        document.getElementById('pi-etf').textContent = `${etfPct}%`;
+        document.getElementById('pi-bonds').textContent = `${bondPct}%`;
+        document.getElementById('pi-esg').textContent = `${esgPct}%`;
+        document.getElementById('dl-etf').textContent = `${etfPct}%`;
+        document.getElementById('dl-bonds').textContent = `${bondPct}%`;
+        document.getElementById('dl-esg').textContent = `${esgPct}%`;
+        document.getElementById('savings-pct').textContent = `${Math.round(savePct * 100)}%`;
+        document.getElementById('riskPin').style.left = `${riskPct}%`;
+
+        const etfDeg = (etfPct / 100) * 360, bondDeg = (bondPct / 100) * 360;
+        document.getElementById('donutChart').style.setProperty('--etf-deg', `${etfDeg}deg`);
+        document.getElementById('donutChart').style.setProperty('--bond-deg', `${bondDeg}deg`);
+
+        const years = [1, 2, 3, 5, 10], maxVal = project(investMo, 10);
+        const rows = document.getElementById('timelineRows');
+        years.forEach(y => {
+            const val = project(investMo, y), pct = Math.round((val / maxVal) * 100);
+            rows.innerHTML += `<div class="tl-row"><span class="tl-yr">${y}yr</span><div class="tl-bar-wrap"><div class="tl-bar" data-w="${pct}" style="width:0%"></div></div><span class="tl-val">€${val.toLocaleString('de-DE')}</span></div>`;
+        });
+
+        requestAnimationFrame(() => requestAnimationFrame(() => {
+            document.querySelectorAll('.tl-bar').forEach(b => b.style.width = b.dataset.w + '%');
+            document.getElementById('savings-bar').style.width = `${Math.round(savePct * 100)}%`;
+        }));
+    </script>
+</body>
+
+</html>

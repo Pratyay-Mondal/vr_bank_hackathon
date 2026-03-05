@@ -1,0 +1,1227 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VR Bank — My Investment Plan</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet" />
+    <style>
+        :root {
+            --navy: #003f7f;
+            --navy-mid: #1a5fa8;
+            --navy-light: #e8f0fb;
+            --orange: #ff6602;
+            --orange-lt: #fff4ee;
+            --green: #1a9e6e;
+            --green-lt: #e6f7f1;
+            --amber: #f59e0b;
+            --amber-lt: #fffbeb;
+            --bg: #f5f7fa;
+            --white: #ffffff;
+            --text: #1a1a2e;
+            --muted: #56687a;
+            --border: #dce3ed;
+            --shadow: 0 2px 12px rgba(0, 63, 127, 0.08);
+            --r: 8px;
+            --font: 'Source Sans 3', sans-serif;
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font);
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        /* ── NAV ── */
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 40px;
+            height: 60px;
+            background: var(--navy);
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .logo-mark {
+            width: 36px;
+            height: 36px;
+            border-radius: 6px;
+            background: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo-mark svg {
+            width: 24px;
+            height: 24px;
+        }
+
+        .logo-text {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .back-btn {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 50px;
+            padding: 5px 14px;
+            font-family: var(--font);
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: #fff;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.22);
+        }
+
+        /* ── QUOTE HERO ── */
+        .quote-hero {
+            background: var(--navy);
+            padding: 44px 24px 40px;
+            text-align: center;
+            border-bottom: 3px solid var(--orange);
+        }
+
+        .invest-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(255, 102, 2, 0.15);
+            border: 1px solid rgba(255, 102, 2, 0.3);
+            color: #ffb273;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            padding: 4px 14px;
+            border-radius: 50px;
+            margin-bottom: 18px;
+        }
+
+        .quote-hero blockquote {
+            font-size: clamp(1rem, 2.2vw, 1.35rem);
+            font-style: italic;
+            font-weight: 600;
+            color: #fff;
+            line-height: 1.55;
+            max-width: 680px;
+            margin: 0 auto 8px;
+        }
+
+        .quote-hero blockquote em {
+            color: var(--orange);
+            font-style: normal;
+        }
+
+        .quote-hero cite {
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.45);
+            font-style: normal;
+        }
+
+        /* ── MAIN ── */
+        .main {
+            max-width: 1060px;
+            margin: 0 auto;
+            padding: 0 24px 80px;
+        }
+
+        /* Goal header */
+        .goal-header {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--orange);
+            border-radius: var(--r);
+            padding: 22px 26px;
+            margin: 28px 0 24px;
+            box-shadow: var(--shadow);
+        }
+
+        .goal-top {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        .goal-top-left h2 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--navy);
+            margin-bottom: 4px;
+        }
+
+        .goal-top-left p {
+            font-size: 0.85rem;
+            color: var(--muted);
+            line-height: 1.5;
+        }
+
+        .goal-amounts {
+            display: flex;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+
+        .ga-item {
+            text-align: center;
+        }
+
+        .ga-val {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: var(--navy);
+            line-height: 1;
+        }
+
+        .ga-val.orange {
+            color: var(--orange);
+        }
+
+        .ga-lbl {
+            font-size: 0.7rem;
+            color: var(--muted);
+            margin-top: 3px;
+        }
+
+        .ga-divider {
+            width: 1px;
+            background: var(--border);
+            align-self: stretch;
+        }
+
+        /* Custom amount input */
+        .amount-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .amount-label {
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--muted);
+        }
+
+        .amount-input-wrap {
+            position: relative;
+        }
+
+        .amount-prefix {
+            position: absolute;
+            left: 13px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--navy);
+            pointer-events: none;
+        }
+
+        .amount-input {
+            padding: 9px 13px 9px 28px;
+            background: var(--bg);
+            border: 1.5px solid var(--border);
+            border-radius: var(--r);
+            color: var(--text);
+            font-family: var(--font);
+            font-size: 0.95rem;
+            font-weight: 700;
+            width: 140px;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .amount-input:focus {
+            border-color: var(--orange);
+            box-shadow: 0 0 0 3px rgba(255, 102, 2, 0.12);
+        }
+
+        input[type="number"]::-webkit-inner-spin-button,
+        input[type="number"]::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+        }
+
+        input[type="number"] {
+            -moz-appearance: textfield;
+        }
+
+        .amount-presets {
+            display: flex;
+            gap: 7px;
+            flex-wrap: wrap;
+        }
+
+        .preset {
+            font-size: 0.76rem;
+            font-weight: 600;
+            color: var(--muted);
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 50px;
+            padding: 5px 12px;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+
+        .preset:hover,
+        .preset.active {
+            border-color: var(--orange);
+            color: var(--orange);
+            background: var(--orange-lt);
+        }
+
+        .apply-btn {
+            padding: 9px 18px;
+            background: var(--orange);
+            color: #fff;
+            font-family: var(--font);
+            font-size: 0.85rem;
+            font-weight: 700;
+            border: none;
+            border-radius: var(--r);
+            cursor: pointer;
+            transition: background 0.2s, transform 0.15s;
+        }
+
+        .apply-btn:hover {
+            background: #e55a00;
+            transform: translateY(-1px);
+        }
+
+        /* Section label */
+        .slabel {
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin: 28px 0 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .slabel::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--border);
+        }
+
+        /* Progress */
+        .progress-wrap {
+            margin-bottom: 6px;
+        }
+
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.78rem;
+            margin-bottom: 7px;
+        }
+
+        .progress-info .pi-lbl {
+            color: var(--muted);
+        }
+
+        .progress-info .pi-val {
+            font-weight: 700;
+            color: var(--navy);
+        }
+
+        .progress-bar {
+            height: 10px;
+            background: #eef1f5;
+            border-radius: 50px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--orange);
+            border-radius: 50px;
+            transition: width 0.6s ease;
+        }
+
+        .progress-hint {
+            font-size: 0.75rem;
+            color: var(--muted);
+            margin-top: 6px;
+            text-align: right;
+        }
+
+        /* 12-month tracker */
+        .tracker-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 12px;
+            margin-bottom: 28px;
+        }
+
+        .month-card {
+            background: var(--white);
+            border: 1.5px solid var(--border);
+            border-radius: var(--r);
+            padding: 14px 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            position: relative;
+        }
+
+        .month-card:hover {
+            border-color: var(--orange);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        .month-card.invested {
+            border-color: var(--orange);
+            background: var(--orange-lt);
+        }
+
+        .month-num {
+            font-size: 0.65rem;
+            color: var(--muted);
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .month-icon {
+            font-size: 1.3rem;
+            margin-bottom: 4px;
+            line-height: 1;
+        }
+
+        .month-label {
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: var(--muted);
+            margin-bottom: 4px;
+        }
+
+        .month-card.invested .month-label {
+            color: var(--orange);
+        }
+
+        .month-amt {
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: var(--navy);
+        }
+
+        .month-check {
+            position: absolute;
+            top: 6px;
+            right: 7px;
+            font-size: 0.6rem;
+            font-weight: 800;
+            color: var(--orange);
+            opacity: 0;
+            transition: opacity 0.2s;
+        }
+
+        .month-card.invested .month-check {
+            opacity: 1;
+        }
+
+        /* Growth projection */
+        .projection-strip {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: var(--r);
+            padding: 22px 24px;
+            margin-bottom: 24px;
+            box-shadow: var(--shadow);
+        }
+
+        .proj-title {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--navy);
+            margin-bottom: 16px;
+        }
+
+        .proj-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+        }
+
+        .proj-card {
+            background: var(--bg);
+            border-radius: var(--r);
+            padding: 14px;
+            text-align: center;
+        }
+
+        .proj-yr {
+            font-size: 0.68rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-bottom: 6px;
+        }
+
+        .proj-val {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--navy);
+        }
+
+        .proj-growth {
+            font-size: 0.7rem;
+            color: var(--green);
+            font-weight: 600;
+            margin-top: 3px;
+        }
+
+        /* Premium timeline */
+        .premium-section {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: var(--r);
+            overflow: hidden;
+            margin-bottom: 24px;
+            box-shadow: var(--shadow);
+        }
+
+        .premium-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 18px 22px;
+            background: var(--navy);
+            border-bottom: 2px solid var(--orange);
+        }
+
+        .premium-header h3 {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 2px;
+        }
+
+        .premium-header p {
+            font-size: 0.78rem;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .prem-body {
+            padding: 8px 22px 22px;
+        }
+
+        /* Benefit cards */
+        .benefit-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            padding: 18px 0 6px;
+        }
+
+        .benefit-card {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: var(--r);
+            padding: 18px;
+            text-align: center;
+            transition: all 0.2s;
+        }
+
+        .benefit-card.unlocked {
+            border-color: var(--orange);
+            background: var(--orange-lt);
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        .benefit-icon {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .benefit-title {
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: var(--navy);
+            margin-bottom: 6px;
+        }
+
+        .benefit-card.unlocked .benefit-title {
+            color: var(--orange);
+        }
+
+        .benefit-desc {
+            font-size: 0.75rem;
+            color: var(--muted);
+            line-height: 1.5;
+            margin-bottom: 10px;
+        }
+
+        .benefit-rate {
+            display: inline-block;
+            padding: 4px 12px;
+            background: var(--navy);
+            color: #fff;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        .benefit-card.unlocked .benefit-rate {
+            background: var(--orange);
+        }
+
+        .benefit-lock {
+            font-size: 0.75rem;
+            color: var(--muted);
+            margin-top: 8px;
+        }
+
+        /* Timeline rows */
+        .rt-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 0;
+            position: relative;
+        }
+
+        .rt-row:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            left: 18px;
+            top: 44px;
+            width: 2px;
+            height: calc(100% - 8px);
+            background: var(--border);
+            z-index: 0;
+        }
+
+        .rt-dot-wrap {
+            width: 38px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            padding-top: 18px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .rt-dot {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            font-size: 0.75rem;
+            font-weight: 700;
+            border: 2px solid var(--border);
+            background: var(--white);
+            color: var(--muted);
+            transition: all 0.3s;
+            flex-shrink: 0;
+        }
+
+        .rt-dot.done {
+            background: var(--orange);
+            border-color: var(--orange);
+            color: #fff;
+        }
+
+        .rt-dot.active {
+            border-color: var(--orange);
+            color: var(--orange);
+            background: var(--orange-lt);
+        }
+
+        .rt-content {
+            flex: 1;
+            padding: 14px 0 14px 18px;
+        }
+
+        .rt-year {
+            font-size: 0.68rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-bottom: 2px;
+        }
+
+        .rt-title {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--navy);
+            margin-bottom: 2px;
+        }
+
+        .rt-desc {
+            font-size: 0.78rem;
+            color: var(--muted);
+            line-height: 1.5;
+        }
+
+        .rt-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            margin-top: 7px;
+            background: var(--navy-light);
+            border: 1px solid rgba(26, 95, 168, 0.2);
+            color: var(--navy-mid);
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: 50px;
+        }
+
+        .rt-badge.unlock {
+            background: var(--orange-lt);
+            border-color: rgba(255, 102, 2, 0.25);
+            color: var(--orange);
+        }
+
+        .rt-badge.done-badge {
+            background: var(--green-lt);
+            border-color: rgba(26, 158, 110, 0.25);
+            color: var(--green);
+        }
+
+        /* Premium card at bottom */
+        .premium-cta {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--orange);
+            border-radius: var(--r);
+            padding: 24px 28px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 24px;
+            box-shadow: var(--shadow);
+        }
+
+        .premium-icon {
+            font-size: 2.5rem;
+            flex-shrink: 0;
+        }
+
+        .premium-body {
+            flex: 1;
+        }
+
+        .premium-body h3 {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--navy);
+            margin-bottom: 5px;
+        }
+
+        .premium-body p {
+            font-size: 0.83rem;
+            color: var(--muted);
+            line-height: 1.6;
+        }
+
+        .premium-perks {
+            margin-top: 10px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+        }
+
+        .perk {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            background: var(--orange-lt);
+            border: 1px solid rgba(255, 102, 2, 0.2);
+            border-radius: 50px;
+            padding: 3px 11px;
+            font-size: 0.73rem;
+            font-weight: 600;
+            color: var(--orange);
+        }
+
+        .premium-badge-box {
+            flex-shrink: 0;
+            text-align: center;
+            background: var(--navy);
+            padding: 14px 22px;
+            border-radius: var(--r);
+            color: #fff;
+        }
+
+        .pb-val {
+            font-size: 1.7rem;
+            font-weight: 700;
+            line-height: 1;
+        }
+
+        .pb-lbl {
+            font-size: 0.7rem;
+            opacity: 0.7;
+            margin-top: 2px;
+        }
+
+        /* Tip strip */
+        .tip-strip {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--green);
+            border-radius: var(--r);
+            padding: 15px 18px;
+            font-size: 0.83rem;
+            color: var(--muted);
+            box-shadow: var(--shadow);
+        }
+
+        .tip-strip strong {
+            color: var(--green);
+        }
+
+        @media(max-width:760px) {
+            .tracker-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .proj-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .benefit-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .topbar,
+            .main {
+                padding-left: 18px;
+                padding-right: 18px;
+            }
+
+            .goal-header {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Nav -->
+    <nav class="topbar">
+        <a class="logo" href="plan.html">
+            <div class="logo-mark">
+                <svg width="36" height="36" viewBox="0 0 48 48" fill="none">
+                    <rect width="48" height="48" fill="#1a5fa8" />
+                    <path d="M8 11 L20 33 L24 23 L28 33 L40 11" stroke="white" stroke-width="5.5" stroke-linecap="butt"
+                        stroke-linejoin="miter" fill="none" />
+                    <rect y="39" width="48" height="9" fill="#ff6602" />
+                </svg>
+            </div>
+            <div class="logo-text">VR-Bank Würzburg</div>
+        </a>
+        <button class="back-btn" onclick="window.location.href='plan.html'">← Back to Plan</button>
+    </nav>
+
+    <!-- Quote hero -->
+    <div class="quote-hero">
+        <div class="invest-pill">📊 Investment Plan</div>
+        <blockquote>
+            "The best time to invest money was 20 years ago.<br />
+            <em>The second-best time is now."</em>
+        </blockquote>
+        <cite>— Warren Buffett</cite>
+    </div>
+
+    <div class="main">
+
+        <!-- Goal header -->
+        <div class="goal-header">
+            <div class="goal-top">
+                <div class="goal-top-left">
+                    <h2>Your Monthly Investment Plan 📈</h2>
+                    <p>We suggest <strong>15% of your income</strong> — but you decide exactly how much you invest each
+                        month.</p>
+                </div>
+                <div class="goal-amounts">
+                    <div class="ga-item">
+                        <div class="ga-val orange" id="gSuggested">€—</div>
+                        <div class="ga-lbl">Suggested (15%)</div>
+                    </div>
+                    <div class="ga-divider"></div>
+                    <div class="ga-item">
+                        <div class="ga-val" id="gCustom">€—</div>
+                        <div class="ga-lbl">Your monthly amount</div>
+                    </div>
+                    <div class="ga-divider"></div>
+                    <div class="ga-item">
+                        <div class="ga-val" id="gMonthsDone">0</div>
+                        <div class="ga-lbl">Months invested</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Custom amount chooser -->
+            <div class="amount-row">
+                <span class="amount-label">Choose your monthly amount:</span>
+                <div class="amount-input-wrap">
+                    <span class="amount-prefix">€</span>
+                    <input type="number" class="amount-input" id="customAmount" min="1" step="10" placeholder="300" />
+                </div>
+                <div class="amount-presets" id="presetRow"></div>
+                <button class="apply-btn" id="applyBtn">Apply →</button>
+            </div>
+        </div>
+
+        <!-- 12-month tracker -->
+        <div class="slabel">📅 12-Month Investment Tracker — Click to mark a month</div>
+        <div class="progress-wrap">
+            <div class="progress-info">
+                <span class="pi-lbl">Annual progress</span>
+                <span class="pi-val" id="progressLabel">0 / 12 months</span>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill" style="width:0%"></div>
+            </div>
+            <div class="progress-hint" id="progressHint">Complete all 12 months to unlock your premium investor
+                benefits!</div>
+        </div>
+        <div class="tracker-grid" id="trackerGrid"></div>
+
+        <!-- Growth projection -->
+        <div class="slabel">📈 Projected Growth (based on your monthly amount)</div>
+        <div class="projection-strip">
+            <div class="proj-title">Compound growth estimate at 6.5% annual return</div>
+            <div class="proj-grid" id="projGrid"></div>
+        </div>
+
+        <!-- Premium benefits -->
+        <div class="slabel">🏆 Investing Benefits — Unlock after 12 months</div>
+        <div class="premium-section">
+            <div class="premium-header">
+                <div style="font-size:1.4rem">🎖️</div>
+                <div>
+                    <h3>Premium Investor Benefits</h3>
+                    <p>Invest consistently for 12 months and unlock preferential rates on loans &amp; insurance.</p>
+                </div>
+            </div>
+            <div class="prem-body">
+
+                <div class="benefit-grid">
+                    <div class="benefit-card" id="bc-home">
+                        <div class="benefit-icon">🏠</div>
+                        <div class="benefit-title">Home Loan</div>
+                        <div class="benefit-desc">Lower interest rate on your mortgage. Save thousands over the lifetime
+                            of your loan.</div>
+                        <div>
+                            <div style="font-size:0.72rem;color:var(--muted);margin-bottom:5px;">Standard rate</div>
+                            <div class="benefit-rate" id="br-home">3.9% APR</div>
+                            <div style="font-size:0.72rem;color:var(--green);font-weight:700;margin-top:6px;"
+                                id="bsub-home">🔒 Complete 12 months to unlock 3.1% APR</div>
+                        </div>
+                    </div>
+
+                    <div class="benefit-card" id="bc-car">
+                        <div class="benefit-icon">🚗</div>
+                        <div class="benefit-title">Car Loan</div>
+                        <div class="benefit-desc">Reduced rate on auto financing. Upgrade your vehicle while keeping
+                            repayments manageable.</div>
+                        <div>
+                            <div style="font-size:0.72rem;color:var(--muted);margin-bottom:5px;">Standard rate</div>
+                            <div class="benefit-rate" id="br-car">5.9% APR</div>
+                            <div style="font-size:0.72rem;color:var(--green);font-weight:700;margin-top:6px;"
+                                id="bsub-car">🔒 Complete 12 months to unlock 4.5% APR</div>
+                        </div>
+                    </div>
+
+                    <div class="benefit-card" id="bc-ins">
+                        <div class="benefit-icon">🛡️</div>
+                        <div class="benefit-title">Insurance</div>
+                        <div class="benefit-desc">Preferential premiums on life, home &amp; health insurance — because
+                            loyal investors deserve better.</div>
+                        <div>
+                            <div style="font-size:0.72rem;color:var(--muted);margin-bottom:5px;">Standard premium</div>
+                            <div class="benefit-rate" id="br-ins">Market rate</div>
+                            <div style="font-size:0.72rem;color:var(--green);font-weight:700;margin-top:6px;"
+                                id="bsub-ins">🔒 Complete 12 months to unlock up to 15% off</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Milestone timeline -->
+                <div style="margin-top:24px;">
+                    <div class="rt-row">
+                        <div class="rt-dot-wrap">
+                            <div class="rt-dot" id="dot-m1">3m</div>
+                        </div>
+                        <div class="rt-content">
+                            <div class="rt-year">3 Months invested</div>
+                            <div class="rt-title">🌱 Early Investor Recognition</div>
+                            <div class="rt-desc">You're building a real habit. Your investor profile is now visible to
+                                VR-Bank advisors.</div>
+                            <span class="rt-badge" id="badge-m1">🔒 3 months to unlock</span>
+                        </div>
+                    </div>
+                    <div class="rt-row">
+                        <div class="rt-dot-wrap">
+                            <div class="rt-dot" id="dot-m2">6m</div>
+                        </div>
+                        <div class="rt-content">
+                            <div class="rt-year">6 Months invested</div>
+                            <div class="rt-title">⚡ Mid-Year Milestone</div>
+                            <div class="rt-desc">Halfway there! You're now in the top 30% of consistent investors at
+                                VR-Bank.</div>
+                            <span class="rt-badge" id="badge-m2">🔒 6 months to unlock</span>
+                        </div>
+                    </div>
+                    <div class="rt-row">
+                        <div class="rt-dot-wrap">
+                            <div class="rt-dot" id="dot-m3">12m</div>
+                        </div>
+                        <div class="rt-content">
+                            <div class="rt-year">12 Months invested — Full Year! 🏆</div>
+                            <div class="rt-title">🎉 Premium Investor Status Unlocked</div>
+                            <div class="rt-desc">You've done it. Your loyalty is rewarded with reduced rates on home
+                                &amp; car loans and discounted insurance premiums — for as long as you remain active.
+                            </div>
+                            <span class="rt-badge" id="badge-m3">🔒 Complete 12 months</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CTA card -->
+        <div class="premium-cta">
+            <div class="premium-icon">👑</div>
+            <div class="premium-body">
+                <h3>12 Months = Premium Investor Status</h3>
+                <p>Stay consistent and VR-Bank rewards you. Lower borrowing costs and discounted insurance mean your
+                    investment habit pays dividends across every part of your financial life.</p>
+                <div class="premium-perks">
+                    <span class="perk">🏠 3.1% Home loan APR</span>
+                    <span class="perk">🚗 4.5% Car loan APR</span>
+                    <span class="perk">🛡️ 15% off Insurance</span>
+                    <span class="perk">📞 Dedicated advisor</span>
+                    <span class="perk">📈 Exclusive fund access</span>
+                </div>
+            </div>
+            <div class="premium-badge-box">
+                <div class="pb-val">12 mo</div>
+                <div class="pb-lbl">to Premium</div>
+            </div>
+        </div>
+
+        <!-- Tip -->
+        <div class="tip-strip">
+            💡 <span><strong>Pro tip:</strong> Set up an automatic monthly transfer on your payday — you won't miss the
+                money and compound growth silently works in your favour.</span>
+        </div>
+
+    </div>
+
+    <script>
+        const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+        const STORE = 'vrb_invest_months';
+        const AMOUNT_STORE = 'vrb_invest_amount';
+
+        const income = parseFloat(sessionStorage.getItem('vrb_income') || 2000);
+        const suggested = Math.round(income * 0.15 / 10) * 10;
+        let customAmt = parseFloat(localStorage.getItem(AMOUNT_STORE) || suggested);
+
+        // Presets (25%, 50%, 75%, suggested, round amounts)
+        const presets = [
+            Math.round(income * 0.05),
+            Math.round(income * 0.10),
+            suggested,
+            Math.round(income * 0.20)
+        ].filter((v, i, a) => v > 0 && a.indexOf(v) === i);
+
+        document.getElementById('gSuggested').textContent = `€${suggested.toLocaleString('de-DE')}`;
+
+        // Build presets
+        const presetRow = document.getElementById('presetRow');
+        presets.forEach(p => {
+            const btn = document.createElement('button');
+            btn.className = 'preset' + (p === customAmt ? ' active' : '');
+            btn.textContent = `€${p.toLocaleString('de-DE')}`;
+            btn.onclick = () => { setAmount(p); };
+            presetRow.appendChild(btn);
+        });
+
+        document.getElementById('customAmount').value = customAmt;
+
+        function setAmount(val) {
+            customAmt = Math.max(1, parseFloat(val) || suggested);
+            document.getElementById('customAmount').value = customAmt;
+            localStorage.setItem(AMOUNT_STORE, customAmt);
+            document.querySelectorAll('.preset').forEach(b => {
+                b.classList.toggle('active', parseFloat(b.textContent.replace('€', '').replace('.', '').replace(',', '.')) === customAmt || b.textContent === `€${customAmt.toLocaleString('de-DE')}`);
+            });
+            render();
+        }
+
+        document.getElementById('applyBtn').addEventListener('click', () => {
+            const val = parseFloat(document.getElementById('customAmount').value);
+            if (val > 0) setAmount(val);
+        });
+        document.getElementById('customAmount').addEventListener('keydown', e => {
+            if (e.key === 'Enter') { const v = parseFloat(e.target.value); if (v > 0) setAmount(v); }
+        });
+
+        // ---- Months state
+        let invested = JSON.parse(localStorage.getItem(STORE) || '[]');
+        function saveState() { localStorage.setItem(STORE, JSON.stringify(invested)); }
+        function toggleMonth(idx) {
+            invested.includes(idx) ? invested = invested.filter(i => i !== idx) : invested.push(idx);
+            saveState(); render();
+        }
+
+        // ---- Projection
+        function project(mo, years) {
+            const r = 0.065 / 12, n = years * 12;
+            return Math.round(mo * ((Math.pow(1 + r, n) - 1) / r));
+        }
+
+        function renderProjection() {
+            const grid = document.getElementById('projGrid');
+            const years = [1, 3, 5, 10];
+            const bases = [project(customAmt, 1)];
+            grid.innerHTML = years.map(y => {
+                const val = project(customAmt, y);
+                const invested_total = customAmt * y * 12;
+                const growth = val - invested_total;
+                const growthPct = Math.round((growth / invested_total) * 100);
+                return `<div class="proj-card">
+        <div class="proj-yr">${y} Year${y > 1 ? 's' : ''}</div>
+        <div class="proj-val">€${val.toLocaleString('de-DE')}</div>
+        <div class="proj-growth">+€${growth.toLocaleString('de-DE')} (${growthPct}%)</div>
+      </div>`;
+            }).join('');
+        }
+
+        // ---- Main render
+        function render() {
+            const count = invested.length;
+            const pct = Math.round((count / 12) * 100);
+
+            document.getElementById('progressFill').style.width = pct + '%';
+            document.getElementById('progressLabel').textContent = `${count} / 12 months`;
+            document.getElementById('gMonthsDone').textContent = count;
+            document.getElementById('gCustom').textContent = `€${customAmt.toLocaleString('de-DE')}`;
+
+            const hint = count === 12
+                ? '🎉 You\'ve unlocked Premium Investor Status!'
+                : count >= 6
+                    ? `Only ${12 - count} more month${12 - count > 1 ? 's' : ''} to Premium!`
+                    : `${12 - count} months remaining to unlock your benefits.`;
+            document.getElementById('progressHint').textContent = hint;
+
+            // Grid
+            const grid = document.getElementById('trackerGrid');
+            grid.innerHTML = '';
+            MONTHS.forEach((m, i) => {
+                const isIn = invested.includes(i);
+                const card = document.createElement('div');
+                card.className = 'month-card' + (isIn ? ' invested' : '');
+                card.innerHTML = `<div class="month-check">✓</div>
+        <div class="month-num">Month ${i + 1}</div>
+        <div class="month-icon">${isIn ? '✅' : '○'}</div>
+        <div class="month-label">${m}</div>
+        <div class="month-amt">${isIn ? '€' + customAmt.toLocaleString('de-DE') : 'Tap to mark'}</div>`;
+                card.onclick = () => toggleMonth(i);
+                grid.appendChild(card);
+            });
+
+            // Milestones
+            const milestones = [3, 6, 12];
+            const mLabels = ['3m', '6m', '12m'];
+            milestones.forEach((needed, i) => {
+                const dot = document.getElementById(`dot-m${i + 1}`);
+                const badge = document.getElementById(`badge-m${i + 1}`);
+                const done = count >= needed;
+                const cur = !done && count >= (milestones[i - 1] || 0);
+                dot.className = 'rt-dot' + (done ? ' done' : cur ? ' active' : '');
+                dot.textContent = done ? '✓' : mLabels[i];
+                if (done) { badge.className = 'rt-badge done-badge'; badge.textContent = '✅ Milestone reached!'; }
+                else if (cur) { const rem = needed - count; badge.className = 'rt-badge unlock'; badge.textContent = `⏳ ${rem} month${rem > 1 ? 's' : ''} to go`; }
+                else { badge.className = 'rt-badge'; badge.textContent = `🔒 ${needed} months to unlock`; }
+            });
+
+            // Benefit cards unlock at 12 months
+            const unlocked = count >= 12;
+            [
+                { id: 'home', rate: '3.1% APR', sub: '✅ Unlocked — enjoy 3.1% APR home loans!' },
+                { id: 'car', rate: '4.5% APR', sub: '✅ Unlocked — enjoy 4.5% APR car loans!' },
+                { id: 'ins', rate: '15% off', sub: '✅ Unlocked — 15% off all insurance premiums!' },
+            ].forEach(({ id, rate, sub }) => {
+                const card = document.getElementById(`bc-${id}`);
+                const rateEl = document.getElementById(`br-${id}`);
+                const subEl = document.getElementById(`bsub-${id}`);
+                if (unlocked) {
+                    card.classList.add('unlocked');
+                    rateEl.textContent = rate;
+                    subEl.textContent = sub;
+                } else {
+                    card.classList.remove('unlocked');
+                    subEl.textContent = `🔒 Complete 12 months to unlock ${rate}`;
+                }
+            });
+
+            renderProjection();
+        }
+
+        render();
+    </script>
+</body>
+
+</html>
